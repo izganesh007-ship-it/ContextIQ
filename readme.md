@@ -41,6 +41,8 @@
 ---
 
 ## 🏗️ Project Structure
+
+```
 ContextIQ/
 ├── app.py              # Streamlit UI & session management
 ├── rag_engine.py       # Document chunking & RAG orchestration
@@ -49,8 +51,7 @@ ContextIQ/
 ├── requirements.txt    # Python dependencies
 ├── .env.example        # Environment variable template
 └── README.md           # Project documentation
-plain
-Copy
+```
 
 ---
 
@@ -60,9 +61,10 @@ Copy
 ```bash
 git clone https://github.com/izganesh007-ship-it/ContextIQ.git
 cd ContextIQ
-2. Create a Virtual Environment
-bash
-Copy
+```
+
+### 2. Create a Virtual Environment
+```bash
 python -m venv venv
 
 # On Linux / macOS:
@@ -70,90 +72,125 @@ source venv/bin/activate
 
 # On Windows:
 venv\Scripts\activate
-3. Install Dependencies
-bash
-Copy
+```
+
+### 3. Install Dependencies
+```bash
 pip install -r requirements.txt
-4. Install & Run Ollama
-Download Ollama from ollama.com
-Pull your preferred model:
-bash
-Copy
+```
+
+### 4. Install & Run Ollama
+1. Download Ollama from [ollama.com](https://ollama.com)
+2. Pull your preferred model:
+```bash
 ollama pull llama2
-Start the Ollama server:
-bash
-Copy
+```
+3. Start the Ollama server:
+```bash
 ollama serve
-⚠️ Keep this terminal running. Ollama listens at http://localhost:11434.
-5. Configure Environment
-bash
-Copy
+```
+> ⚠️ **Keep this terminal running.** Ollama listens at `http://localhost:11434`.
+
+### 5. Configure Environment
+```bash
 cp .env.example .env
-Edit .env to change the model if desired:
-bash
-Copy
+```
+Edit `.env` to change the model if desired:
+```bash
 OLLAMA_MODEL=llama3   # Options: llama2, llama3, mistral, codellama, etc.
-6. Launch the Application
-bash
-Copy
+```
+
+### 6. Launch the Application
+```bash
 streamlit run app.py
-Open your browser at http://localhost:8501.
-☁️ Cloud LLM Setup (OpenAI / Groq / Together / Azure)
-Set your provider and credentials in .env:
-bash
-Copy
+```
+Open your browser at **`http://localhost:8501`**.
+
+---
+
+## ☁️ Cloud LLM Setup (OpenAI / Groq / Together / Azure)
+
+Set your provider and credentials in `.env`:
+
+```bash
 LLM_PROVIDER=openai
 OPENAI_API_KEY=sk-your-api-key-here
 OPENAI_BASE_URL=https://api.openai.com/v1
 OPENAI_MODEL=gpt-3.5-turbo
-Using Groq
-bash
-Copy
+```
+
+### Using Groq
+```bash
 LLM_PROVIDER=openai
 OPENAI_API_KEY=gsk-your-groq-key-here
 OPENAI_BASE_URL=https://api.groq.com/openai/v1
 OPENAI_MODEL=llama3-8b-8192
+```
+
 Restart the app:
-bash
-Copy
+```bash
 streamlit run app.py
-⚙️ Configuration Reference
-Table
-Variable	Default	Description
-LLM_PROVIDER	ollama	Backend provider: ollama or openai
-OLLAMA_BASE_URL	http://localhost:11434	Ollama server address
-OLLAMA_MODEL	llama2	Model tag (must be pulled via Ollama)
-OPENAI_API_KEY	(empty)	API key for cloud providers
-OPENAI_BASE_URL	https://api.openai.com/v1	Base URL (change for Groq, Azure, etc.)
-OPENAI_MODEL	gpt-3.5-turbo	Chat model identifier
-CHUNK_SIZE	500	Words per document chunk
-CHUNK_OVERLAP	50	Word overlap between consecutive chunks
-MAX_CHAT_HISTORY	100	Maximum messages retained per document
-🛠️ Troubleshooting
-Table
-Problem	Cause & Solution
-ConnectionError to Ollama	Ollama server is not running. Execute ollama serve in a separate terminal before launching the app.
-Error parsing PDF	The PDF may be image-based (scanned). This app currently supports text-based PDFs only. Pre-process scanned PDFs with OCR if needed.
-ImportError: openai	You set LLM_PROVIDER=openai but the openai package is missing. Run pip install -r requirements.txt.
-Document shows 0 chunks	The file may be empty, image-only, or corrupted. Test with a simple .txt file to verify the pipeline.
-UI shows Unsupported format	Ensure the file extension is exactly .pdf, .docx, .txt, or .md.
-🗺️ Roadmap
-[ ] Replace mock embeddings (np.random) with Sentence-Transformers for real semantic search
-[ ] Implement similarity-based chunk retrieval instead of sending the full document to the LLM
-[ ] Add OCR support for image-based PDFs (Tesseract / EasyOCR)
-[ ] Add conversation memory with automatic summarization of past turns
-[ ] Provide a Docker image for one-command deployment
-[ ] Add multi-document chat (cross-document querying)
-🤝 Contributing
+```
+
+---
+
+## ⚙️ Configuration Reference
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `LLM_PROVIDER` | `ollama` | Backend provider: `ollama` or `openai` |
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama server address |
+| `OLLAMA_MODEL` | `llama2` | Model tag (must be pulled via Ollama) |
+| `OPENAI_API_KEY` | *(empty)* | API key for cloud providers |
+| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | Base URL (change for Groq, Azure, etc.) |
+| `OPENAI_MODEL` | `gpt-3.5-turbo` | Chat model identifier |
+| `CHUNK_SIZE` | `500` | Words per document chunk |
+| `CHUNK_OVERLAP` | `50` | Word overlap between consecutive chunks |
+| `MAX_CHAT_HISTORY` | `100` | Maximum messages retained per document |
+
+---
+
+## 🛠️ Troubleshooting
+
+| Problem | Cause & Solution |
+|---------|------------------|
+| `ConnectionError` to Ollama | Ollama server is not running. Execute `ollama serve` in a separate terminal before launching the app. |
+| `Error parsing PDF` | The PDF may be image-based (scanned). This app currently supports text-based PDFs only. Pre-process scanned PDFs with OCR if needed. |
+| `ImportError: openai` | You set `LLM_PROVIDER=openai` but the `openai` package is missing. Run `pip install -r requirements.txt`. |
+| Document shows **0 chunks** | The file may be empty, image-only, or corrupted. Test with a simple `.txt` file to verify the pipeline. |
+| UI shows **Unsupported format** | Ensure the file extension is exactly `.pdf`, `.docx`, `.txt`, or `.md`. |
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Replace mock embeddings (`np.random`) with **Sentence-Transformers** for real semantic search
+- [ ] Implement **similarity-based chunk retrieval** instead of sending the full document to the LLM
+- [ ] Add **OCR support** for image-based PDFs (Tesseract / EasyOCR)
+- [ ] Add **conversation memory** with automatic summarization of past turns
+- [ ] Provide a **Docker image** for one-command deployment
+- [ ] Add **multi-document chat** (cross-document querying)
+
+---
+
+## 🤝 Contributing
+
 Contributions are welcome! If you find a bug or have an idea for an enhancement:
-Fork the repository
-Create a feature branch (git checkout -b feature/amazing-feature)
-Commit your changes (git commit -m 'Add amazing feature')
-Push to the branch (git push origin feature/amazing-feature)
-Open a Pull Request
-📄 License
-Distributed under the MIT License. See LICENSE for more information.
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a **Pull Request**
+
+---
+
+## 📄 License
+
+Distributed under the **MIT License**. See `LICENSE` for more information.
+
+---
+
 <p align="center">
   <b>Built with ❤️ by <a href="https://github.com/izganesh007-ship-it">izganesh007-ship-it</a></b>
 </p>
-```
