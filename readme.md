@@ -1,239 +1,159 @@
-\# 📄 Document RAG Chat
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
+  <img src="https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white" />
+  <img src="https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white" />
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" />
+</p>
 
+<h1 align="center">📄 ContextIQ</h1>
+<p align="center">
+  <b>Flexible, Local-First Document RAG Chat</b><br>
+  Upload PDFs, Word docs, or text files — then chat with them using <b>Ollama</b> (free & local) or <b>OpenAI</b> (cloud).
+</p>
 
+---
 
-A flexible, local-first \*\*Retrieval-Augmented Generation (RAG)\*\* chat interface built with Streamlit. Upload PDFs, Word docs, or text files and chat with them using any LLM — \*\*Ollama\*\* (local \& free) or \*\*OpenAI\*\* (cloud).
+## 📑 Table of Contents
 
+- [Features](#-features)
+- [Project Structure](#-project-structure)
+- [Quick Start (Ollama)](#-quick-start-ollama--free--local)
+- [Cloud LLM Setup (OpenAI / Groq / etc.)](#-cloud-llm-setup-openai--groq--together--azure)
+- [Configuration](#-configuration)
+- [Troubleshooting](#-troubleshooting)
+- [Roadmap](#-roadmap)
+- [License](#-license)
 
+---
 
-\---
-
-
-
-\## ✨ Features
-
-
+## ✨ Features
 
 | Feature | Description |
-
 |---------|-------------|
+| 📁 **Multi-format Upload** | Supports **PDF**, **DOCX**, **TXT**, and **MD** files |
+| 🤖 **Swappable LLM Backend** | Switch between **Ollama** (local) and **OpenAI-compatible APIs** without touching code |
+| ⚙️ **Environment-driven Config** | All settings managed via `.env` — zero hardcoded values |
+| 💬 **Isolated Chat History** | Every document maintains its own independent conversation thread |
+| 💾 **Markdown Export** | Download complete chat history with timestamps |
+| 🔗 **Source Attribution** | Auto-extracts chunk references when the model cites sources |
 
-| 📁 \*\*Multi-format Upload\*\* | PDF, DOCX, TXT, MD |
+---
 
-| 🤖 \*\*Swappable LLM Backend\*\* | Ollama (local) or OpenAI-compatible APIs |
-
-| ⚙️ \*\*Env-based Config\*\* | Zero code changes to switch models |
-
-| 💬 \*\*Per-document Chat History\*\* | Each document gets its own isolated thread |
-
-| 💾 \*\*Export to Markdown\*\* | Download full conversation history |
-
-| 🔗 \*\*Source Attribution\*\* | Extracts chunk references from model responses |
-
-
-
-\---
-
-
-
-\## 🏗️ Project Structure
-.
-
-├── app.py              # Streamlit UI
-
-├── rag\_engine.py       # Chunking \& RAG orchestration
-
-├── llm\_providers.py    # LLM backend abstraction
-
-├── config.py           # Environment configuration
-
+## 🏗️ Project Structure
+ContextIQ/
+├── app.py              # Streamlit UI & session management
+├── rag_engine.py       # Document chunking & RAG orchestration
+├── llm_providers.py    # Abstracted LLM backends (Ollama / OpenAI)
+├── config.py           # Centralized environment configuration
 ├── requirements.txt    # Python dependencies
-
-├── .env.example        # Template for environment variables
-
-└── README.md           # You are here
-
+├── .env.example        # Environment variable template
+└── README.md           # Project documentation
 plain
-
 Copy
 
+---
 
+## 🚀 Quick Start (Ollama — Free & Local)
 
-\---
-
-
-
-\## 🚀 Quick Start (Ollama — Free \& Local)
-
-
-
-\### 1. Clone \& Enter the Repo
-
+### 1. Clone the Repository
 ```bash
-
-git clone <your-repo-url>
-
-cd <your-repo-name>
-
-2\. Create Virtual Environment
-
+git clone https://github.com/izganesh007-ship-it/ContextIQ.git
+cd ContextIQ
+2. Create a Virtual Environment
 bash
-
 Copy
-
 python -m venv venv
 
-
-
-\# Linux / macOS
-
+# On Linux / macOS:
 source venv/bin/activate
 
-
-
-\# Windows
-
-venv\\Scripts\\activate
-
-3\. Install Dependencies
-
+# On Windows:
+venv\Scripts\activate
+3. Install Dependencies
 bash
-
 Copy
-
 pip install -r requirements.txt
-
-4\. Install \& Run Ollama
-
-Download Ollama from ollama.com, then pull a model:
-
+4. Install & Run Ollama
+Download Ollama from ollama.com
+Pull your preferred model:
 bash
-
 Copy
-
 ollama pull llama2
-
+Start the Ollama server:
+bash
+Copy
 ollama serve
-
-Keep this terminal running. Ollama now listens at http://localhost:11434.
-
-5\. Configure Environment
-
+⚠️ Keep this terminal running. Ollama listens at http://localhost:11434.
+5. Configure Environment
 bash
-
 Copy
-
 cp .env.example .env
-
-Edit .env if you want a different model:
-
+Edit .env to change the model if desired:
 bash
-
 Copy
-
-OLLAMA\_MODEL=llama3   # or mistral, codellama, etc.
-
-6\. Launch the App
-
+OLLAMA_MODEL=llama3   # Options: llama2, llama3, mistral, codellama, etc.
+6. Launch the Application
 bash
-
 Copy
-
 streamlit run app.py
-
 Open your browser at http://localhost:8501.
-
-☁️ Using OpenAI / Groq / Together / Azure
-
-Set your provider in .env:
-
+☁️ Cloud LLM Setup (OpenAI / Groq / Together / Azure)
+Set your provider and credentials in .env:
 bash
-
 Copy
-
-LLM\_PROVIDER=openai
-
-OPENAI\_API\_KEY=sk-xxxxxxxx
-
-OPENAI\_BASE\_URL=https://api.openai.com/v1
-
-OPENAI\_MODEL=gpt-3.5-turbo
-
-For Groq:
-
+LLM_PROVIDER=openai
+OPENAI_API_KEY=sk-your-api-key-here
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-3.5-turbo
+Using Groq
 bash
-
 Copy
-
-LLM\_PROVIDER=openai
-
-OPENAI\_API\_KEY=gsk\_xxxxxxxx
-
-OPENAI\_BASE\_URL=https://api.groq.com/openai/v1
-
-OPENAI\_MODEL=llama3-8b-8192
-
+LLM_PROVIDER=openai
+OPENAI_API_KEY=gsk-your-groq-key-here
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+OPENAI_MODEL=llama3-8b-8192
 Restart the app:
-
 bash
-
 Copy
-
 streamlit run app.py
-
 ⚙️ Configuration Reference
-
 Table
-
 Variable	Default	Description
-
-LLM\_PROVIDER	ollama	Backend: ollama or openai
-
-OLLAMA\_BASE\_URL	http://localhost:11434	Ollama server address
-
-OLLAMA\_MODEL	llama2	Model tag pulled via Ollama
-
-OPENAI\_API\_KEY	(empty)	API key for cloud providers
-
-OPENAI\_BASE\_URL	https://api.openai.com/v1	Base URL (change for Groq, Azure, etc.)
-
-OPENAI\_MODEL	gpt-3.5-turbo	Chat model name
-
-CHUNK\_SIZE	500	Words per chunk
-
-CHUNK\_OVERLAP	50	Word overlap between chunks
-
-MAX\_CHAT\_HISTORY	100	Max messages retained per document
-
+LLM_PROVIDER	ollama	Backend provider: ollama or openai
+OLLAMA_BASE_URL	http://localhost:11434	Ollama server address
+OLLAMA_MODEL	llama2	Model tag (must be pulled via Ollama)
+OPENAI_API_KEY	(empty)	API key for cloud providers
+OPENAI_BASE_URL	https://api.openai.com/v1	Base URL (change for Groq, Azure, etc.)
+OPENAI_MODEL	gpt-3.5-turbo	Chat model identifier
+CHUNK_SIZE	500	Words per document chunk
+CHUNK_OVERLAP	50	Word overlap between consecutive chunks
+MAX_CHAT_HISTORY	100	Maximum messages retained per document
 🛠️ Troubleshooting
-
 Table
-
-Problem	Solution
-
-ConnectionError to Ollama	Run ollama serve in a separate terminal before starting the app.
-
-Error parsing PDF	Ensure the PDF is text-based (not scanned images). For scanned PDFs, add OCR preprocessing.
-
-ImportError: openai	You are using LLM\_PROVIDER=openai but didn't install dependencies. Run pip install -r requirements.txt.
-
-Document shows "0 chunks"	The file may be image-only or corrupted. Try a .txt file first to verify the pipeline.
-
-UI shows "Unsupported format"	Check the file extension is exactly .pdf, .docx, .txt, or .md.
-
-🔮 Future Improvements
-
-\[ ] Replace mock np.random vectors with real Sentence-Transformers embeddings
-
-\[ ] Add similarity search to retrieve only relevant chunks instead of full document context
-
-\[ ] Support image-based PDFs via OCR (Tesseract / EasyOCR)
-
-\[ ] Add conversation memory (summarization of past turns)
-
-\[ ] Deploy with Docker for one-command setup
-
+Problem	Cause & Solution
+ConnectionError to Ollama	Ollama server is not running. Execute ollama serve in a separate terminal before launching the app.
+Error parsing PDF	The PDF may be image-based (scanned). This app currently supports text-based PDFs only. Pre-process scanned PDFs with OCR if needed.
+ImportError: openai	You set LLM_PROVIDER=openai but the openai package is missing. Run pip install -r requirements.txt.
+Document shows 0 chunks	The file may be empty, image-only, or corrupted. Test with a simple .txt file to verify the pipeline.
+UI shows Unsupported format	Ensure the file extension is exactly .pdf, .docx, .txt, or .md.
+🗺️ Roadmap
+[ ] Replace mock embeddings (np.random) with Sentence-Transformers for real semantic search
+[ ] Implement similarity-based chunk retrieval instead of sending the full document to the LLM
+[ ] Add OCR support for image-based PDFs (Tesseract / EasyOCR)
+[ ] Add conversation memory with automatic summarization of past turns
+[ ] Provide a Docker image for one-command deployment
+[ ] Add multi-document chat (cross-document querying)
+🤝 Contributing
+Contributions are welcome! If you find a bug or have an idea for an enhancement:
+Fork the repository
+Create a feature branch (git checkout -b feature/amazing-feature)
+Commit your changes (git commit -m 'Add amazing feature')
+Push to the branch (git push origin feature/amazing-feature)
+Open a Pull Request
 📄 License
-
-MIT — free to use, modify, and distribute.
-
+Distributed under the MIT License. See LICENSE for more information.
+<p align="center">
+  <b>Built with ❤️ by <a href="https://github.com/izganesh007-ship-it">izganesh007-ship-it</a></b>
+</p>
+```
